@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería 3D</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background-color: #222;
+      color: white;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      display: flex;
+      width: 100%;
+    }
+
+    /* Panel izquierdo con miniaturas */
+    .sidebar {
+      width: 180px;
+      background-color: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      gap: 15px;
+      border-right: 2px solid #333;
+    }
+
+    .thumb {
+      width: 150px;
+      height: 120px;
+      border: 2px solid white;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .thumb model-viewer {
+      width: 100%;
+      height: 100%;
+    }
+
+    .thumb span {
+      display: block;
+      text-align: center;
+      margin-top: 5px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* Panel derecho */
+    .viewer {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #181818;
+    }
+
+    .viewer model-viewer {
+      width: 100%;
+      height: 100%;
+      max-width: 900px;
+      max-height: 700px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Panel izquierdo -->
+    <div class="sidebar">
+      <div class="thumb" onclick="changeModel('MODELOS3D/escenario.glb')">
+        <model-viewer src="MODELOS3D/escenario.glb" camera-controls disable-zoom></model-viewer>
+        <span>Escenario</span>
+      </div>
+      <div class="thumb" onclick="changeModel('MODELOS3D/Objeto.glb')">
+        <model-viewer src="MODELOS3D/Objeto.glb" camera-controls disable-zoom></model-viewer>
+        <span>Objeto</span>
+      </div>
+      <div class="thumb" onclick="changeModel('MODELOS3D/Personaje.glb')">
+        <model-viewer src="MODELOS3D/Personaje.glb" camera-controls disable-zoom></model-viewer>
+        <span>Personaje</span>
+      </div>
+    </div>
+
+    <!-- Panel derecho -->
+    <div class="viewer">
+      <model-viewer id="mainViewer" 
+        src="MODELOS3D/escenario.glb" 
+        alt="Vista principal"
+        camera-controls 
+        auto-rotate 
+        shadow-intensity="1"
+        environment-image="https://modelviewer.dev/shared-assets/environments/moon_1k.hdr"
+        touch-action="pan-y">
+      </model-viewer>
+    </div>
+
+  </div>
+
+  <script>
+    function changeModel(modelPath) {
+      document.getElementById("mainViewer").setAttribute("src", modelPath);
+    }
+  </script>
+</body>
+</html>
